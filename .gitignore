@@ -1,0 +1,11 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+data/
+.env
+.models/
+.ollama/
+.tools/llama.cpp/
+*.log
+.DS_Store
+Screenshot *.jpg

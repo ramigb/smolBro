@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #09090b;
+}
+
+:root {
+  --background: oklch(0.15 0.01 270);
+  --foreground: oklch(0.98 0.01 96);
+  --card: oklch(0.2 0.01 270);
+  --card-foreground: oklch(0.98 0.01 96);
+  --popover: oklch(0.18 0.01 270);
+  --popover-foreground: oklch(0.98 0.01 96);
+  --primary: oklch(0.84 0.13 80);
+  --primary-foreground: oklch(0.16 0.01 270);
+  --secondary: oklch(0.25 0.01 270);
+  --secondary-foreground: oklch(0.96 0.01 96);
+  --muted: oklch(0.23 0.01 270);
+  --muted-foreground: oklch(0.72 0.01 96);
+  --accent: oklch(0.28 0.03 230);
+  --accent-foreground: oklch(0.98 0.01 96);
+  --destructive: oklch(0.68 0.2 25);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.82 0.08 82);
+  --chart-1: oklch(0.81 0.11 86);
+  --chart-2: oklch(0.74 0.13 225);
+  --chart-3: oklch(0.69 0.15 160);
+  --chart-4: oklch(0.63 0.17 320);
+  --chart-5: oklch(0.58 0.15 20);
+  --radius: 0.95rem;
+  --sidebar: oklch(0.17 0.01 270);
+  --sidebar-foreground: oklch(0.98 0.01 96);
+  --sidebar-primary: oklch(0.84 0.13 80);
+  --sidebar-primary-foreground: oklch(0.16 0.01 270);
+  --sidebar-accent: oklch(0.25 0.01 270);
+  --sidebar-accent-foreground: oklch(0.98 0.01 96);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.82 0.08 82);
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  ::selection {
+    @apply bg-amber-300/30 text-white;
+  }
+}
+
+@layer components {
+  .markdown-content > * + * {
+    margin-top: 0.9rem;
+  }
+
+  .markdown-content p,
+  .markdown-content li,
+  .markdown-content blockquote {
+    @apply text-sm leading-6 text-zinc-100;
+  }
+
+  .markdown-content ul,
+  .markdown-content ol {
+    @apply ml-5 space-y-2;
+  }
+
+  .markdown-content ul {
+    list-style: disc;
+  }
+
+  .markdown-content ol {
+    list-style: decimal;
+  }
+
+  .markdown-content h1,
+  .markdown-content h2,
+  .markdown-content h3,
+  .markdown-content h4 {
+    @apply font-semibold tracking-tight text-white;
+  }
+
+  .markdown-content h1 {
+    @apply text-xl;
+  }
+
+  .markdown-content h2 {
+    @apply text-lg;
+  }
+
+  .markdown-content h3,
+  .markdown-content h4 {
+    @apply text-base;
+  }
+
+  .markdown-content pre {
+    @apply overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-3 font-mono text-xs leading-6 text-zinc-100;
+  }
+
+  .markdown-content :not(pre) > code {
+    @apply rounded bg-black/35 px-1.5 py-0.5 font-mono text-[0.92em] text-amber-100;
+  }
+
+  .markdown-content pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .markdown-content blockquote {
+    @apply border-l-2 border-amber-300/40 pl-4 text-zinc-300;
+  }
+
+  .markdown-content hr {
+    @apply border-white/10;
+  }
+
+  .markdown-content table {
+    @apply w-full border-collapse overflow-hidden rounded-xl text-left text-xs;
+  }
+
+  .markdown-content thead {
+    @apply bg-white/8;
+  }
+
+  .markdown-content th,
+  .markdown-content td {
+    @apply border border-white/10 px-3 py-2 align-top;
+  }
+}

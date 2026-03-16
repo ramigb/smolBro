@@ -1,0 +1,16 @@
+{
+  "name": "smolbro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bash ./scripts/dev-local.sh",
+    "dev:server": "bun run src/server.ts",
+    "ui:dev": "npm --prefix frontend run dev",
+    "ui:build": "npm --prefix frontend run build",
+    "ui:preview": "npm --prefix frontend run preview",
+    "start": "bun run src/server.ts",
+    "llama:build": "bash ./scripts/install-llama-cpp.sh",
+    "models:pull": "bash ./scripts/pull-local-models.sh"
+  }
+}
